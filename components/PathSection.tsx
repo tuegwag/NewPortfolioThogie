@@ -16,7 +16,6 @@ interface Entry {
   links?: { label: string; href: string }[];
 }
 
-// Everything on the page is in this list. Add, remove or edit entries here.
 const ENTRIES: Entry[] = [
   {
     meta: "Opleiding · 2025 – 2028 (huidig)",
@@ -26,7 +25,7 @@ const ENTRIES: Entry[] = [
       { name: "HTML", icon: "html5" },
       { name: "CSS", icon: "css" },
       { name: "JavaScript", icon: "javascript" },
-      { name: "C#", icon: "csharp" },
+      { name: "C#"},
       { name: "Unity", icon: "unity" },
       { name: "PHP", icon: "php" },
       { name: "SQL" },
@@ -86,8 +85,7 @@ export default function PathSection() {
   const timelineRef = useRef<HTMLDivElement>(null);
   const fillRef = useRef<HTMLDivElement>(null);
 
-  // The line fills with white as you scroll down the section, and each dot lights
-  // up once the line reaches it. Written straight to the DOM (no React re-render).
+  // The line fills with white as you scroll down the section, and each dot lights up once the line reaches it.
   useEffect(() => {
     const timeline = timelineRef.current;
     const fill = fillRef.current;
@@ -95,7 +93,7 @@ export default function PathSection() {
 
     const update = () => {
       const rect = timeline.getBoundingClientRect();
-      const reach = window.innerHeight * 0.6 - rect.top; // how far down the line "we" are
+      const reach = window.innerHeight * 0.6 - rect.top; // how far down the line you are
       const inset = DOT / 2; // the line starts and ends at the centre of the first/last dot
       const length = Math.max(0, rect.height - inset * 2);
       fill.style.height = `${Math.min(length, Math.max(0, reach - inset))}px`;
