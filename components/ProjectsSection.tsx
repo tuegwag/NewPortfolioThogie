@@ -209,7 +209,6 @@ export default function ProjectsSection() {
     }
 
     const startX = event.clientX;
-    const startLeft = el.scrollLeft;
 
     let lastX = event.clientX;
     let lastTime = performance.now();
@@ -222,12 +221,11 @@ export default function ProjectsSection() {
     const onMove = (moveEvent: MouseEvent) => {
       const now = performance.now();
       const dx = moveEvent.clientX - startX;
+      const deltaX = moveEvent.clientX - lastX;
 
       if (Math.abs(dx) > 5) moved.current = true;
 
-      el.scrollLeft = startLeft - dx;
-
-      const deltaX = moveEvent.clientX - lastX;
+      el.scrollLeft -= deltaX;
       const deltaTime = Math.max(now - lastTime, 1);
 
       velocityRef.current = -(deltaX / deltaTime) * 16;

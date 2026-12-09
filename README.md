@@ -20,6 +20,16 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Deploy to a PHP or static web host
+
+Build the static site with:
+
+```bash
+npm run build
+```
+
+Upload the **contents** of the generated `out` folder to the site's document root. Keep the `_next` folder and all other generated files and folders together; the CSS and JavaScript are served from `_next`, so uploading only `index.html` will leave the page unstyled. Rebuild and upload `out` again after each change.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
